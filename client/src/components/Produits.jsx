@@ -1,4 +1,4 @@
-function Produits({weAdd ,like , jaimeCount1 ,like2 , like3 , jaimeCount2 , jaimeCount3}) {
+function Produits({weAdd ,onToggleLike1 , isLiked1 ,onToggleLike2, isLiked2 , onToggleLike3 , isLiked3}) {
   return (
     <section id="pc-portables" className="bg-zinc-950 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -34,10 +34,10 @@ function Produits({weAdd ,like , jaimeCount1 ,like2 , like3 , jaimeCount2 , jaim
               </button>
               <button
                 type="button"
-                onClick={like}
+                onClick={onToggleLike1}
                 className="mt-4 w-full rounded-md bg-amber-400 px-4 py-2 font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
               >
-                J'aime {jaimeCount1}
+                {isLiked1 ? "liked" : "like"}
               </button>
             </div>
           </div>
@@ -69,10 +69,10 @@ function Produits({weAdd ,like , jaimeCount1 ,like2 , like3 , jaimeCount2 , jaim
               </button>
               <button
                 type="button"
-                onClick={like2}
+                onClick={onToggleLike2}
                 className="mt-4 w-full rounded-md bg-amber-400 px-4 py-2 font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
               >
-                J'aime {jaimeCount2}
+                {isLiked2 ?"liked":"like"}
               </button>
             </div>
           </div>
@@ -105,10 +105,10 @@ function Produits({weAdd ,like , jaimeCount1 ,like2 , like3 , jaimeCount2 , jaim
               </button>
               <button
                 type="button"
-                onClick={like3}
+                onClick={onToggleLike3}
                 className="mt-4 w-full rounded-md bg-amber-400 px-4 py-2 font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
               >
-                J'aime {jaimeCount3}
+                {isLiked3 ?"liked":"like"}
               </button>
             </div>
           </div>

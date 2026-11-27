@@ -8,21 +8,22 @@ import { useState } from 'react'
 
 
 function App() {
-  const [jaimeCount1 ,setJaime1 ] = useState(0)
-  const [jaimeCount2 ,setJaime2 ] = useState(0)
-  const [jaimeCount3 ,setJaime3 ] = useState(0)
-  const [panierCount,setPanierCount] = useState(0)
+  const [isLiked1, setIsLiked1] = useState(false);
+  const [isLiked2, setIsLiked2]=useState(false);
+  const [isLiked3, setIsLiked3]= useState(false);
+  const [panierCount,setPanierCount] = useState(0);
+
   function ajouterAuPanier(){
     setPanierCount((lastNumber)=> lastNumber+1)
   }
-  function Aimer1(){
-    setJaime1((nombre)=>nombre+1)
+  function basculerJaime1() {
+  setIsLiked1((oldValue1) => !oldValue1)
   }
-  function Aimer2(){
-    setJaime2((nombre)=>nombre+1)
+  function basculerJaime2(){
+    setIsLiked2((oldValue2)=> !oldValue2)
   }
-  function Aimer3(){
-    setJaime3((nombre)=>nombre+1)
+  function basculerJaime3(){
+    setIsLiked3((oldValue3)=> !oldValue3)
   }
 
   return (
@@ -35,12 +36,12 @@ function App() {
 
       <Produits 
            weAdd={ajouterAuPanier} 
-           like={Aimer1}
-           like2={Aimer2}
-           like3={Aimer3}
-           jaimeCount1={jaimeCount1}
-           jaimeCount2={jaimeCount2}
-           jaimeCount3={jaimeCount3}
+           onToggleLike1={basculerJaime1}
+           isLiked1={isLiked1}
+           onToggleLike2={basculerJaime2}
+           isLiked2={isLiked2}
+           onToggleLike3={basculerJaime3}
+           isLiked3={isLiked3}
        />
 
       <Footer />
