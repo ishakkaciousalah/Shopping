@@ -1,0 +1,45 @@
+name: Publier le frontend
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer les dépendances
+        run: npm ci
+        working-directory: client
+
+      - name: Construire le site
+        run: npm run build
+        working-directory: client
+
+      - name: Envoyer les fichiers construits
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: client/dist
+
+      - name: Publier sur GitHub Pages
+        uses: actions/deploy-pages@v4
