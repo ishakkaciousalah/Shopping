@@ -13,7 +13,7 @@ function App() {
   const [isLiked2, setIsLiked2]=useState(false);
   const [isLiked3, setIsLiked3]= useState(false);
   const [panierCount , setPanierCount] = useState(()=> {
-    const valeurSauvegardee = localStorage.getItem('Shoping-panier-count')
+    const valeurSauvegardee = localStorage.getItem('shoping-panier-count')
     return valeurSauvegardee === null ? 0 :
     Number(valeurSauvegardee)
   })
