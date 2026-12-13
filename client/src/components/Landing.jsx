@@ -1,4 +1,8 @@
+import { useNavigate } from 'react-router'
+
 function Landing() {
+  
+  const navigate = useNavigate()
   return (
     <main className="min-h-screen bg-gradient-to-r from-black via-zinc-800 to-white font-sans">
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
@@ -17,7 +21,7 @@ function Landing() {
               vos besoins, avec des performances optimales et un design moderne.
             </p>
 
-            <button
+            <button onClick={() => navigate('/produits')}
               type="button"
               className="mt-8 inline-flex rounded-md bg-amber-400 px-5 py-3 font-semibold text-zinc-950 transition hover:bg-amber-300"
             >
