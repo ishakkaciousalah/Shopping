@@ -4,15 +4,19 @@ import Landing from './components/Landing'
 import Categories from './components/Categories'
 import Produits from './components/Produits'
 import Footer from './components/Footer'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+
 
 
 function App() {
   const [isLiked1, setIsLiked1] = useState(false);
   const [isLiked2, setIsLiked2]=useState(false);
   const [isLiked3, setIsLiked3]= useState(false);
-  const [panierCount,setPanierCount] = useState(0);
-
+  const [panierCount , setPanierCount] = useState(()=> {
+    const valeurSauvegardee = localStorage.getItem('Shoping-panier-count')
+    return valeurSauvegardee === null ? 0 :
+    Number(valeurSauvegardee)
+  })
   function ajouterAuPanier(){
     setPanierCount((lastNumber)=> lastNumber+1)
   }
@@ -25,6 +29,10 @@ function App() {
   function basculerJaime3(){
     setIsLiked3((oldValue3)=> !oldValue3)
   }
+
+  useEffect(() => {
+    localStorage.setItem('shoping-panier-count', String(panierCount))
+  }, [panierCount])
 
   return (
     <>

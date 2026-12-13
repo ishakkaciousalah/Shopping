@@ -1,3 +1,6 @@
+import { Profiler } from "react";
+import Produits from "./Produits";
+
 function Landing() {
   return (
     <main className="min-h-screen bg-zinc-950 font-sans text-zinc-100">
