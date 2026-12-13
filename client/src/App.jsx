@@ -5,6 +5,7 @@ import Categories from './components/Categories'
 import Produits from './components/Produits'
 import Footer from './components/Footer'
 import { useEffect, useState } from 'react'
+import { Routes, Route } from 'react-router'
 
 
 
@@ -38,19 +39,39 @@ function App() {
     <>
       <Header panierCount={panierCount} />
       
-      <Landing />
+        <Routes>
+  <Route
+    path="/"
+    element={
+      <>
+        <Landing />
+        
+      </>
+    }
+  />
+  <Route path="/categories" element={<Categories />} />
 
-      <Categories />
+  <Route
+    path="/produits"
+    element={
+      
+      <Produits
+        weAdd={ajouterAuPanier}
+        onToggleLike1={basculerJaime1}
+        isLiked1={isLiked1}
+        onToggleLike2={basculerJaime2}
+        isLiked2={isLiked2}
+        onToggleLike3={basculerJaime3}
+        isLiked3={isLiked3}
+      />
+    }
+    />
 
-      <Produits 
-           weAdd={ajouterAuPanier} 
-           onToggleLike1={basculerJaime1}
-           isLiked1={isLiked1}
-           onToggleLike2={basculerJaime2}
-           isLiked2={isLiked2}
-           onToggleLike3={basculerJaime3}
-           isLiked3={isLiked3}
-       />
+    <Route
+      path="/panier"
+      element={<h1>La page du panier est à construire</h1>}
+      />
+     </Routes>
 
       <Footer />
     </>

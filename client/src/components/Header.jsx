@@ -1,27 +1,27 @@
+import { Link } from 'react-router'
+
 function Header({panierCount}) {
   return (
     <header className="border-b border-zinc-800 bg-zinc-950 text-zinc-100">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-        <a
-          href="/"
+        <Link to="/"
+          
           className="text-3xl font-bold tracking-tight text-amber-400"
         >
           Shopp.ing
-        </a>
+        </Link>
 
         <nav className="flex flex-wrap items-center gap-4 text-sm font-medium text-zinc-300">
-          <a
-            href="#Categories"
-            className="transition-colors hover:text-amber-400"
-          >
+          <Link to="/categories" className="transition-colors hover:text-amber-400">
+          
             PC portables
-          </a>
-          <a
-            href="#Produits"
+          </Link>
+          <Link to="/produits"
+            
             className="transition-colors hover:text-amber-400"
           >
             PC Gaming
-          </a>
+          </Link>
           
           
         </nav>
@@ -35,12 +35,13 @@ function Header({panierCount}) {
           />
         </form>
 
-        <button
+        <Link
+          to="/panier"
           type="button"
           className="rounded-md bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
         >
           Panier {panierCount}
-        </button>
+        </Link>
       </div>
     </header>
   );
