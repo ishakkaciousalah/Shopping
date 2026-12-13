@@ -1,22 +1,33 @@
-function Produits({weAdd ,onToggleLike1 , isLiked1 ,onToggleLike2, isLiked2 , onToggleLike3 , isLiked3}) {
+function Produits({
+  weAdd,
+  onToggleLike1,
+  isLiked1,
+  onToggleLike2,
+  isLiked2,
+  onToggleLike3,
+  isLiked3,
+}) {
   return (
-    <section id="pc-portables" className="bg-zinc-950 py-16">
+    <section
+      id="pc-portables"
+      className="bg-gradient-to-br  via-black to-zinc-950 py-16"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="mb-8 text-2xl font-bold text-amber-400 sm:text-3xl">
           PC populaires
         </h2>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="overflow-hidden rounded-md border border-zinc-800 bg-zinc-900 transition hover:border-zinc-700">
+          <div className="overflow-hidden rounded-xl border border-white/10 bg-zinc-950/55 shadow-xl shadow-black/30 backdrop-blur-xl transition duration-300 hover:border-white/20 hover:bg-zinc-900/65">
             <img
-              className="h-52 w-full bg-zinc-800 object-contain p-4"
+              className="h-52 w-full bg-white/5 object-contain p-4"
               src="https://tse4.mm.bing.net/th/id/OIP.BEURqYUANjONXEqth1pIKAAAAA?r=0&w=400&h=400&rs=1&pid=ImgDetMain&o=7&rm=3"
               alt="PC portable Dell Latitude"
             />
 
             <div className="p-5">
               <h3 className="text-lg font-semibold text-zinc-100">
-                PC Dell Latitude pour Etudiant
+                PC Dell Latitude pour étudiant
               </h3>
               <p className="mt-2 text-sm leading-6 text-zinc-400">
                 Core i5 • 16 Go RAM • 512 Go SSD
@@ -32,29 +43,29 @@ function Produits({weAdd ,onToggleLike1 , isLiked1 ,onToggleLike2, isLiked2 , on
               >
                 Ajouter au panier
               </button>
+
               <button
                 type="button"
                 onClick={onToggleLike1}
-                className="mt-4 w-full rounded-md bg-amber-400 px-4 py-2 font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
+                aria-pressed={isLiked1}
+                className="mt-3 w-full rounded-md border border-white/10 bg-white/5 px-4 py-2 font-semibold text-zinc-100 transition-colors hover:bg-white/10"
               >
-                {isLiked1 ? "liked" : "like"}
+                {isLiked1 ? "Aimé" : "J'aime"}
               </button>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-md border border-zinc-800 bg-zinc-900 transition hover:border-zinc-700">
+          <div className="overflow-hidden rounded-xl border border-white/10 bg-zinc-950/55 shadow-xl shadow-black/30 backdrop-blur-xl transition duration-300 hover:border-white/20 hover:bg-zinc-900/65">
             <img
-              className="h-52 w-full bg-zinc-800 object-contain p-4"
+              className="h-52 w-full bg-white/5 object-contain p-4"
               src="https://cdn.mos.cms.futurecdn.net/U5Fdom8yDwVcEivFjiqajF-1200-80.jpg"
-              alt="PC portable Dell Latitude"
+              alt="Ordinateur PC Gaming"
             />
 
             <div className="p-5">
-              <h3 className="text-lg font-semibold text-zinc-100">
-                PC Gaming
-              </h3>
+              <h3 className="text-lg font-semibold text-zinc-100">PC Gaming</h3>
               <p className="mt-2 text-sm leading-6 text-zinc-400">
-               Ryzen 7 • RTX • 32 Go RAM
+                Ryzen 7 • RTX • 32 Go RAM
               </p>
               <p className="mt-4 text-xl font-bold text-amber-400">
                 200 000 DA
@@ -67,26 +78,28 @@ function Produits({weAdd ,onToggleLike1 , isLiked1 ,onToggleLike2, isLiked2 , on
               >
                 Ajouter au panier
               </button>
+
               <button
                 type="button"
                 onClick={onToggleLike2}
-                className="mt-4 w-full rounded-md bg-amber-400 px-4 py-2 font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
+                aria-pressed={isLiked2}
+                className="mt-3 w-full rounded-md border border-white/10 bg-white/5 px-4 py-2 font-semibold text-zinc-100 transition-colors hover:bg-white/10"
               >
-                {isLiked2 ?"liked":"like"}
+                {isLiked2 ? "Aimé" : "J'aime"}
               </button>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-md border border-zinc-800 bg-zinc-900 transition hover:border-zinc-700">
+          <div className="overflow-hidden rounded-xl border border-white/10 bg-zinc-950/55 shadow-xl shadow-black/30 backdrop-blur-xl transition duration-300 hover:border-white/20 hover:bg-zinc-900/65">
             <img
-              className="h-52 w-full bg-zinc-800 object-contain p-4"
+              className="h-52 w-full bg-white/5 object-contain p-4"
               src="https://tse3.mm.bing.net/th/id/OIP.HqSW_Umsez1NkK1lFzVrewAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-              alt="PC portable Dell Latitude"
+              alt="MacBook Air"
             />
 
             <div className="p-5">
               <h3 className="text-lg font-semibold text-zinc-100">
-                PC macbook air M5
+                MacBook Air M5
               </h3>
               <p className="mt-2 text-sm leading-6 text-zinc-400">
                 M5 • 32 Go RAM • 512 Go SSD
@@ -100,15 +113,16 @@ function Produits({weAdd ,onToggleLike1 , isLiked1 ,onToggleLike2, isLiked2 , on
                 onClick={weAdd}
                 className="mt-4 w-full rounded-md bg-amber-400 px-4 py-2 font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
               >
-                
                 Ajouter au panier
               </button>
+
               <button
                 type="button"
                 onClick={onToggleLike3}
-                className="mt-4 w-full rounded-md bg-amber-400 px-4 py-2 font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
+                aria-pressed={isLiked3}
+                className="mt-3 w-full rounded-md border border-white/10 bg-white/5 px-4 py-2 font-semibold text-zinc-100 transition-colors hover:bg-white/10"
               >
-                {isLiked3 ?"liked":"like"}
+                {isLiked3 ? "Aimé" : "J'aime"}
               </button>
             </div>
           </div>

@@ -5,11 +5,12 @@ import Categories from './components/Categories'
 import Produits from './components/Produits'
 import Footer from './components/Footer'
 import { useEffect, useState } from 'react'
-import { Routes, Route } from 'react-router'
+import { Routes, Route , useNavigate } from 'react-router'
 
 
 
 function App() {
+  const navigate = useNavigate()
   const [isLiked1, setIsLiked1] = useState(false);
   const [isLiked2, setIsLiked2]=useState(false);
   const [isLiked3, setIsLiked3]= useState(false);
@@ -69,7 +70,19 @@ function App() {
 
     <Route
       path="/panier"
-      element={<h1>La page du panier est à construire</h1>}
+      element={
+        <section>
+          <h1 className="text-3xl font-bold tracking-tight text-amber-400">
+            Panier
+          </h1>
+          <p className="text-zinc-700">
+            Vous avez {panierCount} article(s) dans votre panier.
+          </p>
+          <button onClick={() => navigate('/produits')} className="mt-4 rounded-md bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-300">
+            Continuer vos achats
+          </button>
+        </section>
+      }
       />
      </Routes>
 

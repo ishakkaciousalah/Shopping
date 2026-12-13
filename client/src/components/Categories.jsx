@@ -1,6 +1,6 @@
 function Categories(){
     return(
-        <section  className="bg-zinc-950 py-16">
+        <section  className="bg-gradient-to-br  via-black to-zinc-950  py-16">
             <h1 className="text-center text-3xl text-amber-500 pb-20">
                 Nos Categories de PC 
             </h1>
